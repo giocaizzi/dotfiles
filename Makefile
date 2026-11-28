@@ -70,7 +70,7 @@ lint: ## shellcheck, validate JSON, lint registries, templates, and agents confi
 # chezmoi data (no chezmoi config, a temp HOME/XDG) for both profiles with every harness selected.
 # The layers come from the rendered config; each is the plain source layer, or an empty stand-in
 # where the source is encrypted (*.age). Skipped when agents is not installed.
-HARNESSES := claude copilot vscode codex opencode pi antigravity
+HARNESSES := claude copilot vscode codex opencode pi omp antigravity
 
 lint-agents:
 	@if ! command -v $(AGENTS) >/dev/null 2>&1; then \

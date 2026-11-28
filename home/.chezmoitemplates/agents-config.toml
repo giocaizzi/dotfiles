@@ -165,22 +165,35 @@ since = "2026-01-01"
 # Free-named tiers; models.assign is the only join between agent ids and tiers.
 # main: the main session's model where a harness takes it from the default tier.
 [models.tiers.main]
-opencode = "openai/gpt-5.5"
+claude = "sonnet"
+copilot = "gpt-6-luna"
+codex = "gpt-6.1-sol"
+opencode = "openai/gpt-5.6-sol"
+omp = "anthropic/claude-sonnet-5-5"
+effort = "medium"
 
 [models.tiers.light]
 copilot = "gpt-6-luna"
+opencode = "openai/gpt-6-luna"
+omp = "anthropic/claude-haiku-5-5"
 effort = "low"
 
 [models.tiers.standard]
 copilot = "gpt-6-luna"
+opencode = "openai/gpt-6-luna"
+omp = "anthropic/claude-sonnet-5-5"
 effort = "medium"
 
 [models.tiers.strong]
 copilot = "gpt-6.1-sol"
+opencode = "openai/gpt-6.1-sol"
+omp = "anthropic/claude-opus-5-5"
 effort = "medium"
 
 [models.tiers.frontier]
 copilot = "gpt-6-astra"
+opencode = "openai/gpt-6-astra"
+omp = "anthropic/claude-fable-5-1"
 effort = "medium"
 
 [models.assign]
@@ -411,6 +424,27 @@ sandbox_mode = "workspace-write"
 default_provider = "openai"
 default_model = "gpt-6.1-sol"
 default_thinking_level = "medium"
+
+[harness.omp.settings.extensionRenderers]
+assistantText = true
+
+[harness.omp.settings.providers]
+cacheRetention = "long"
+
+[harness.omp.settings.stt]
+submitTrigger = "never"
+
+[harness.omp.settings.telemetry]
+otlpExportEnabled = false
+
+[harness.pi.settings]
+tuiMode = "fullscreen"
+
+[harness.pi.settings.terminal]
+showTerminalProgress = true
+
+[harness.codex.settings.tui]
+alternate_screen = "always"
 
 # Windows only: Claude Code runs PowerShell.
 [os.windows.harness.claude.settings]

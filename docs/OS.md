@@ -105,7 +105,7 @@ Re-running `chezmoi init`:
 
 ### AI harnesses
 
-Full machines are also asked which AI harnesses to configure: a multiple choice of `claude`, `copilot`, `vscode`, `codex`, `opencode`, `pi`, `antigravity` (arrow keys to move, space to toggle, Enter to confirm; none preselected), stored as `data.harnesses`. chezmoi never installs the CLIs. Light machines are not asked and get none (even with the key set); a config without the key gets none. `.chezmoitemplates/harnesses` is the one reader of the selection.
+Full machines are also asked which AI harnesses to configure: a multiple choice of `claude`, `copilot`, `vscode`, `codex`, `opencode`, `pi`, `omp` (oh-my-pi), `antigravity` (arrow keys to move, space to toggle, Enter to confirm; none preselected), stored as `data.harnesses`. chezmoi never installs the CLIs. Light machines are not asked and get none (even with the key set); a config without the key gets none. `.chezmoitemplates/harnesses` is the one reader of the selection.
 
 The selection is a machine fact: it becomes `harnesses` in the agents config, and everything else about the harnesses (settings, MCP servers, plugins, instructions, LSP) is written by `agents apply`, not by chezmoi. With no harness selected chezmoi deploys neither `~/.config/agents` (`%APPDATA%\agents` on Windows) nor the apply, doctor and plugin-update scripts. See [AI agent configuration](#ai-agent-configuration).
 
@@ -411,17 +411,33 @@ Core holds how to work on any machine, in any harness: it names no harness-only 
 
 Models are grouped in free-named tiers in the config, and agents are assigned to a tier; nothing else joins them.
 
-- `[models.tiers.<name>]` sets, per harness, a native model id (`claude`, `copilot`, `codex`, ...) and a reasoning `effort`. A harness with no id keeps its plugin or session default. This repo defines `light`, `standard`, `strong` and `frontier`.
-- `[models.assign]` maps an agent id (`<plugin>:<agent>`, globs allowed, an exact key wins) to a tier. `models.default` would set the tier of the main session model.
+- `[models.tiers.<name>]` sets, per harness, a native model id (`claude`, `copilot`, `codex`, `omp`, ...) and a reasoning `effort`. A harness with no id keeps its plugin or session default. This repo defines `main`, `light`, `standard`, `strong` and `frontier`.
+- `[models.assign]` maps an agent id (`<plugin>:<agent>`, globs allowed, an exact key wins) to a tier. `models.default` selects the tier of the main session model.
 - `[models.catalog]` holds the preferences of the benchmark catalog (`providers`, `since`, `pins`, `ignore`, `aliases`). The catalog itself is cached locally (`models.json` in the agents cache directory), refreshed by `agents models sync`, shown by `agents models`, and never committed.
 
 `agents models tiers` shows what each tier gets per harness and each assigned agent's effective model. How a tier reaches each harness, and where a harness cannot set a per-agent model: [features.md](https://github.com/giocaizzi/agents/blob/main/docs/features.md). To change a tier: [Runbook](#change-a-model-tier-or-an-assignment).
+
+OMP and OpenCode receive per-role native model IDs from these tiers. Claude keeps
+the plugin's agent pins; Codex and pi keep the existing session-inheritance
+behavior. Do not add inert role mappings or substitute one client's provider
+namespace for another's. `agents models tiers` distinguishes applied mappings
+from inherited defaults.
 
 ### Agent plugins (`giocaizzi-harness`)
 
 Plugins come from the `giocaizzi/harness` registry. `[plugins] registry` and `[plugins.enabled]` in the config list, per plugin directory of that repo, the harnesses that enable it; `[profiles.work] plugins.disabled` keeps the personal-only plugins off work machines. `agents apply` writes the enablement into each harness's settings, and `agents plugins` installs and updates the plugins through each harness's own CLI (the Claude Code and Copilot CLI marketplaces, Codex, Antigravity) from the registry checkout `agents` keeps; opencode gets copies made by the checkout's installer, pi gets the checkout as a package. chezmoi no longer clones the registry or wires plugins itself. Hooks (guards, `make check` on stop, post-edit lint, keep-awake) ship in the `guard` plugin: [guard.md](https://github.com/giocaizzi/harness/blob/main/docs/guard.md); install detail: [install.md](https://github.com/giocaizzi/harness/blob/main/docs/install.md). Codex skips plugin hooks until trusted: run `/hooks` once per `guard` version.
 
 `run_after_update-agent-plugins.{sh,ps1}.tmpl` runs `agents plugins update` after every chezmoi apply and update (it pulls the registry at most once every 24 hours; a failure only warns). Inspect by hand: `agents plugins list` (installed against upstream per harness), `agents plugins update -n` then `agents plugins update`, `agents plugins prune`; [cli.md → plugins](https://github.com/giocaizzi/agents/blob/main/docs/cli.md#plugins).
+
+OMP installs selected plugins through its native marketplace commands. Installing
+skills does not by itself activate executable extensions; the plugin must declare
+`omp.extensions`. Restart OMP after changing extensions; `/reload-plugins`
+refreshes skills, agents and MCP definitions. Native coverage and enforcement
+boundaries: [harness compatibility](https://github.com/giocaizzi/harness/blob/main/docs/compatibility.md#omp).
+
+The template enables OMP's `extensionRenderers.assistantText` for the native HUD.
+This only changes TUI drawing; stored replies, exports and model context retain
+the original text.
 
 - **New plugin upstream:** add `<name> = [harnesses]` under `[plugins.enabled]` (`dots agents/config`), `chezmoi apply`.
 - **Plugin removed upstream:** delete its key, apply; disable or uninstall it by hand where the harness keeps it.
@@ -477,7 +493,11 @@ These are the shared preferences in the config (`[autonomy]`, `[permissions]`, `
 
 ### Subscription usage (`agents usage`)
 
-`agents usage [-provider <id>]` queries every provider account the machine is logged into (found from the credentials each harness already stores) and shows the plan, rolling windows, monthly allowances, spend and credits; one account seen through several harnesses is one row. Credentials are read into memory only, never printed, logged or cached; expired tokens are not refreshed (open the harness once to refresh). The usage cache (`usage.json` in the agents cache directory) holds numbers, plan names and labels, no credentials; `agents doctor` only reads it. How accounts are found per harness and profile directory: [cli.md → usage and doctor](https://github.com/giocaizzi/agents/blob/main/docs/cli.md#usage-and-doctor).
+`agents usage [-provider <id>]` queries every provider account the machine is logged into (found from the credentials each harness already stores) and shows the plan, rolling windows, monthly allowances, spend and credits; one account seen through several harnesses is one account block. MCP OAuth bindings are not model-provider accounts. Credentials are read into memory only, never printed, logged or cached; expired tokens are not refreshed (open the harness once to refresh). The usage cache (`usage.json` in the agents cache directory) holds numbers, plan names and labels, no credentials; `agents doctor` only reads it. How accounts are found per harness and profile directory: [cli.md → usage and doctor](https://github.com/giocaizzi/agents/blob/main/docs/cli.md#usage-and-doctor).
+
+If pi reports an expired OpenAI token, run `pi auth login openai` in an interactive
+terminal, then `pi auth check --provider openai --json --no-refresh`. This uses
+pi's own sign-in flow; do not copy another client's credentials.
 
 Runbook: check capacity before fanning out agents.
 

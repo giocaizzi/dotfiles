@@ -21,7 +21,7 @@ light = false
 work = false
 terraform = true
 # Every harness: keep in step with $all in .chezmoi.toml.tmpl.
-harnesses = ["claude", "copilot", "vscode", "codex", "opencode", "pi", "antigravity"]
+harnesses = ["claude", "copilot", "vscode", "codex", "opencode", "pi", "omp", "antigravity"]
 otelEndpoint = "https://otel.example.com"
 
 # Full work machine.
@@ -30,7 +30,7 @@ light = false
 work = true
 terraform = true
 # Every harness: keep in step with $all in .chezmoi.toml.tmpl.
-harnesses = ["claude", "copilot", "vscode", "codex", "opencode", "pi", "antigravity"]
+harnesses = ["claude", "copilot", "vscode", "codex", "opencode", "pi", "omp", "antigravity"]
 workEmail = "<workEmail>"
 githubUser = "octocat"
 personalGitRemote = "example-org"
