@@ -302,15 +302,15 @@ install_command = {{ $install | toJson }}
 registry = "giocaizzi/harness"
 
 [plugins.enabled]
-dev-tools = ["claude", "copilot", "codex", "antigravity", "opencode", "pi"]
-foundations = ["claude", "copilot", "codex", "antigravity", "opencode", "pi"]
-go = ["claude", "copilot", "codex", "antigravity", "opencode", "pi"]
-guard = ["claude", "copilot", "codex", "antigravity", "opencode", "pi"]
-hud = ["claude", "antigravity", "opencode", "pi"]
-infra = ["claude", "copilot", "codex", "antigravity", "opencode", "pi"]
-javascript = ["claude", "copilot", "codex", "antigravity", "opencode", "pi"]
-python = ["claude", "copilot", "codex", "antigravity", "opencode", "pi"]
-sounds = ["claude", "codex", "antigravity", "opencode", "pi"]
+dev-tools = ["claude", "copilot", "codex", "antigravity", "opencode", "pi", "omp"]
+foundations = ["claude", "copilot", "codex", "antigravity", "opencode", "pi", "omp"]
+go = ["claude", "copilot", "codex", "antigravity", "opencode", "pi", "omp"]
+guard = ["claude", "copilot", "codex", "antigravity", "opencode", "pi", "omp"]
+hud = ["claude", "antigravity", "opencode", "pi", "omp"]
+infra = ["claude", "copilot", "codex", "antigravity", "opencode", "pi", "omp"]
+javascript = ["claude", "copilot", "codex", "antigravity", "opencode", "pi", "omp"]
+python = ["claude", "copilot", "codex", "antigravity", "opencode", "pi", "omp"]
+sounds = ["claude", "codex", "antigravity", "opencode", "pi", "omp"]
 
 # User-scope MCP servers, every machine and harness: only servers every repo
 # needs (none today). Personal ones are under profiles.personal.
