@@ -50,6 +50,7 @@ Reusable rules live as skills (plugins `python`, `javascript`, `dev-tools`, `fou
 | Domain design, system design, API contracts, architecture checks | `domain-driven-design`, `system-design`, `api-design`, `architecture-fitness`, `design-patterns`; agent `api-reviewer` for API security review |
 | Terraform, Docker, Kubernetes | `terraform`, `docker`, `kubernetes` |
 
+- Use LSP tool at your disposal, they add language feature-rich comprehension skills.
 - Guards (skill enforcement, host load and quota, risky commands, commit/PR titles, pip, `make check` on stop) are enforced by the `guard` plugin.
 - Every project has an `AGENTS.md` with its specific instructions (purpose, make targets, gotchas, links into `docs/`). Create it when missing. No `CLAUDE.md` in projects: Claude Code reads `AGENTS.md` when none exists.
 - Monorepos: the root `AGENTS.md` holds only repo-wide rules; each component has its own `AGENTS.md` with that component's instructions.
