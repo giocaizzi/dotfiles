@@ -439,6 +439,12 @@ The template enables OMP's `extensionRenderers.assistantText` for the native HUD
 This only changes TUI drawing; stored replies, exports and model context retain
 the original text.
 
+OMP follows the same Catppuccin pair as the terminal: `dark-catppuccin` (Mocha)
+and `light-catppuccin` (Latte). These are OMP's built-in theme IDs; the terminal's
+reported appearance selects the slot. Change them in the agents template, then
+apply `~/.config/agents` and run `agents apply`, rather than editing OMP's live
+`config.yml`.
+
 - **New plugin upstream:** add `<name> = [harnesses]` under `[plugins.enabled]` (`dots agents/config`), `chezmoi apply`.
 - **Plugin removed upstream:** delete its key, apply; disable or uninstall it by hand where the harness keeps it.
 - Host-hygiene metrics: `HOST_METRICS_FILE`, set in `.profile` and the PowerShell profile, makes `dev-tools`' `heavy.sh`/`heavy.ps1` append one logfmt line per call (class, wait, run time, exit, command) to `$XDG_STATE_HOME/host-hygiene/heavy.log` (`%LOCALAPPDATA%\host-hygiene\heavy.log` on Windows); the script creates the directory. Every harness started from a shell inherits it. The file is never rotated: delete it to start over; unset the variable to stop logging.
@@ -495,9 +501,10 @@ These are the shared preferences in the config (`[autonomy]`, `[permissions]`, `
 
 `agents usage [-provider <id>]` queries every provider account the machine is logged into (found from the credentials each harness already stores) and shows the plan, rolling windows, monthly allowances, spend and credits; one account seen through several harnesses is one account block. MCP OAuth bindings are not model-provider accounts. Credentials are read into memory only, never printed, logged or cached; expired tokens are not refreshed (open the harness once to refresh). The usage cache (`usage.json` in the agents cache directory) holds numbers, plan names and labels, no credentials; `agents doctor` only reads it. How accounts are found per harness and profile directory: [cli.md → usage and doctor](https://github.com/giocaizzi/agents/blob/main/docs/cli.md#usage-and-doctor).
 
-If pi reports an expired OpenAI token, run `pi auth login openai` in an interactive
-terminal, then `pi auth check --provider openai --json --no-refresh`. This uses
-pi's own sign-in flow; do not copy another client's credentials.
+If pi reports an expired OpenAI token, run `pi auth check --provider openai --json`
+to let pi refresh it. If it cannot, run `pi auth login openai` in an interactive
+terminal. This uses pi's own credential manager; do not use `--credentials` or
+copy another client's tokens.
 
 Runbook: check capacity before fanning out agents.
 

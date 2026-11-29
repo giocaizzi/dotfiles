@@ -437,6 +437,10 @@ submitTrigger = "never"
 [harness.omp.settings.telemetry]
 otlpExportEnabled = false
 
+[harness.omp.settings.theme]
+dark = "dark-catppuccin"
+light = "light-catppuccin"
+
 [harness.pi.settings]
 tuiMode = "fullscreen"
 
