@@ -1,7 +1,10 @@
 # One-time removals: targets chezmoi deletes on apply. Delete an entry once every machine has applied it.
-# Replace only the former managed agents app config; instruction directories stay.
+# Replace the former managed agents app config only where its YAML replacement deploys.
+# Light machines leave existing agents configs and instruction directories alone.
+{{ if not (get . "light") -}}
 {{ if eq .chezmoi.os "windows" -}}
 AppData/Roaming/agents/config.toml
 {{ else -}}
 .config/agents/config.toml
+{{ end -}}
 {{ end -}}
