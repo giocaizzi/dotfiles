@@ -439,6 +439,8 @@ The template enables OMP's `extensionRenderers.assistantText` for the native HUD
 This only changes TUI drawing; stored replies, exports and model context retain
 the original text.
 
+OMP's statusline is native and set in the template (`statusLine.preset: custom` with model, context, usage, cost and cache segments); `hud` draws no footer there, so never hide extension statuses (`statusLine.showHookStatus`) to remove a duplicate.
+
 OMP's `tools.commands` is `false`: Bash remains available, while other tools are
 exposed directly rather than mounted as Bash commands. This adds tool definitions
 to the model context, but keeps staged actions inside the native Guard hook on

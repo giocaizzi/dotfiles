@@ -518,6 +518,12 @@ harness:
         assistantText: true
       providers:
         cacheRetention: "long"
+      statusLine:
+        # Native statusline carries model, context, usage, cost and cache; hud adds none of them.
+        preset: "custom"
+        compactThinkingLevel: false
+        leftSegments: ["vim", "model", "mode", "path", "git", "pr"]
+        rightSegments: ["session_name", "context_pct", "usage", "cost", "cache_hit", "cache"]
       stt:
         submitTrigger: "never"
       telemetry:
