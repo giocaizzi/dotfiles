@@ -33,14 +33,15 @@
 {{- if and (not $light) (not $work) }}
 {{- $otelEndpoint = promptStringOnce . "otelEndpoint" "[ TELEMETRY ] Claude Code OTLP endpoint URL (blank = no telemetry)" (get . "otelEndpoint" | default "") -}}
 {{- end }}
-{{- /* AI harnesses whose configs chezmoi writes (it never installs the CLIs). Light
-       machines have none, so they are not asked; nothing is preselected and a config
-       without the key gets none (.chezmoitemplates/harnesses). Keep $all in step with the
-       harness lists in .chezmoidata/matrix.toml and HARNESSES in the Makefile. */ -}}
+{{- /* Desired AI harnesses: agents installs supported CLIs and configures the selection.
+       Light machines have none, so they are not asked; nothing is preselected and a
+       config without the key gets none (.chezmoitemplates/harnesses). Keep the persisted
+       "harnesses" key and $all choices stable; keep $all in step with the harness lists
+       in .chezmoidata/matrix.toml and HARNESSES in the Makefile. */ -}}
 {{- $harnesses := list -}}
 {{- if not $light }}
 {{- $all := list "claude" "copilot" "vscode" "codex" "opencode" "pi" "omp" "antigravity" -}}
-{{- $harnesses = promptMultichoiceOnce . "harnesses" "[ AI HARNESSES ] Which harness configs to manage? (space toggles; Enter confirms; chezmoi never installs the CLIs)" $all (get . "harnesses" | default list) -}}
+{{- $harnesses = promptMultichoiceOnce . "harnesses" "[ AI HARNESSES ] Which harnesses to install and configure? (space toggles; Enter confirms; deselected agents-owned CLIs are removed)" $all (get . "harnesses" | default list) -}}
 {{- end }}
 {{- $bwsProject := "" -}}
 {{- if not $light }}

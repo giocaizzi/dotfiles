@@ -1,10 +1,9 @@
-{{- /* Runs on Windows machines with a harness selected and the agents release: elsewhere it renders empty and chezmoi skips it. */ -}}
-{{- $sel := includeTemplate "harnesses" . | trim -}}
+{{- /* Runs on Windows machines with the agents release, even with no harnesses selected so tracked installs can be pruned. */ -}}
 {{- $r := get (includeTemplate "releases" . | fromJson) "agents" -}}
-{{- if and (eq .chezmoi.os "windows") $sel $r -}}
+{{- if and (eq .chezmoi.os "windows") $r -}}
 # After every chezmoi apply: `agents check` on the deployed config (%APPDATA%\agents),
-# then `agents apply`, which writes every harness's settings, MCP files, rules, LSP plugin
-# and instruction file (config rendered by chezmoi, instruction layers deployed by it).
+# then `agents apply`, which installs and configures selected harnesses and removes
+# deselected agents-owned CLIs (config and instruction layers deployed by chezmoi).
 # Never fails the apply: a missing binary is skipped, a failed check skips the agents
 # apply with a warning, and agents' own failure is a warning.
 # Runbook: docs/OS.md#agents-apply.
@@ -37,7 +36,7 @@ if ($rc -ne 0) {
     exit 0
 }
 $warns = @(@($out | Where-Object { $_ -match '^!' }) + @($aout | Where-Object { $_ -match '^warning:' }) | Sort-Object -Unique)
-$changes = @($aout | Where-Object { $_ -match '^(create|update|drift|refused|error)' })
+$changes = @($aout | Where-Object { $_ -match '^(create|update|install|remove|drift|refused|error)' })
 $known = @()
 if (Test-Path -LiteralPath $state) { $known = @(Get-Content -LiteralPath $state) }
 $new = @($warns | Where-Object { $known -notcontains $_ })
@@ -46,8 +45,10 @@ if ($new.Count -gt 0 -or $changes.Count -gt 0) {
     $changes | ForEach-Object { Write-Host $_ }
     $nupd = @($changes | Where-Object { $_ -match '^update' }).Count
     $ncre = @($changes | Where-Object { $_ -match '^create' }).Count
+    $nins = @($changes | Where-Object { $_ -match '^install' }).Count
+    $nrem = @($changes | Where-Object { $_ -match '^remove' }).Count
     $nknown = $warns.Count - $new.Count
-    Write-Host "agents: $nupd updated, $ncre created, $nknown known warnings, $($new.Count) new (agents check for details)"
+    Write-Host "agents: $nins installed, $nrem removed, $nupd updated, $ncre created, $nknown known warnings, $($new.Count) new (agents check for details)"
 }
 try {
     New-Item -ItemType Directory -Force -Path $stateDir | Out-Null
