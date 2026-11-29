@@ -92,14 +92,17 @@ vimfiles
 {{ end }}
 
 # --- AI agents (data.harnesses, chosen by `chezmoi init`; none on light machines) ---
-# `agents apply` (run_after_zz-agents-apply.*) writes every harness file from
-# the agents directory: its config and instruction layers need a harness. That is
-# ~/.config/agents on Unix and %APPDATA%\agents (AppData/Roaming/agents) on Windows, where
-# the `agents` CLI reads it; each is ignored on the other side (the "not Windows" block
-# above and the Windows block below). The other role's private layer is skipped.
-{{ if not (includeTemplate "harnesses" . | trim) }}
+# Full machines keep the config even with no harnesses so agents can prune its
+# recorded CLI installs. Empty selections need no instruction layers or age key.
+# ~/.config/agents is Unix-only; Windows uses %APPDATA%\agents.
+# The OS gates and the other role's private-layer gate remain independent.
+# Light machines keep the existing no-agents behavior.
+{{ if get . "light" }}
 .config/agents
 AppData/Roaming/agents
+{{ else if not (includeTemplate "harnesses" . | trim) }}
+.config/agents/instructions
+AppData/Roaming/agents/instructions
 {{ end }}
 {{ if get . "work" }}
 .config/agents/instructions/personal.md

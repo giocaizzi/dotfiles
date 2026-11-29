@@ -84,14 +84,14 @@ lint-agents:
 		p=$$([ $$w = true ] && echo work || echo personal); \
 		data="{\"work\":$$w,\"light\":false,\"harnesses\":$$(echo $(HARNESSES) | jq -R -c 'split(" ")')}"; \
 		chezmoi --config "$$t/chezmoi.toml" --source "$(CURDIR)" execute-template --override-data "$$data" \
-			< $(SRC)/.chezmoitemplates/agents-config.toml > "$$t/config-$$p.toml" || { rc=1; break; }; \
-		for l in $$($(AGENTS) config show -json -file "$$t/config-$$p.toml" | jq -r '.instructions.layers | keys[]'); do \
+			< $(SRC)/.chezmoitemplates/agents-config.yaml > "$$t/config-$$p.yaml" || { rc=1; break; }; \
+		for l in $$($(AGENTS) config show -json -file "$$t/config-$$p.yaml" | jq -r '.instructions.layers | keys[]'); do \
 			src="$(SRC)/dot_config/agents/instructions/$$l.md"; \
 			if [ -f "$$src" ]; then cp "$$src" "$$t/agents/instructions/"; else : > "$$t/agents/instructions/$$l.md"; fi; \
 		done; \
 		echo "agents check ($$p)"; \
-		$(AGENTS) check -file "$$t/config-$$p.toml" -profile $$p -harnesses "$$hs" && \
-		$(AGENTS) prompt check -file "$$t/config-$$p.toml" -profile $$p -harnesses "$$hs" >/dev/null || { rc=1; break; }; \
+		$(AGENTS) check -file "$$t/config-$$p.yaml" -profile $$p -harnesses "$$hs" && \
+		$(AGENTS) prompt check -file "$$t/config-$$p.yaml" -profile $$p -harnesses "$$hs" >/dev/null || { rc=1; break; }; \
 	done; \
 	rm -r "$$t"; exit $$rc
 

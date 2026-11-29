@@ -1,1 +1,7 @@
 # One-time removals: targets chezmoi deletes on apply. Delete an entry once every machine has applied it.
+# Replace only the former managed agents app config; instruction directories stay.
+{{ if eq .chezmoi.os "windows" -}}
+AppData/Roaming/agents/config.toml
+{{ else -}}
+.config/agents/config.toml
+{{ end -}}
