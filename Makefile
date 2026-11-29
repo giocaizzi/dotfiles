@@ -29,7 +29,7 @@ HOOK_FILES := $(wildcard $(SRC)/dot_config/git/hooks/executable_*)
 # settings.json is VS Code JSONC (comments), not strict JSON.
 JSON := $(filter-out $(SRC)/dot_config/Code/User/settings.json,$(shell git ls-files '*.json' | xargs grep -L '{{'))
 
-.PHONY: help tools lint lint-agents test test-syntax test-git-hooks test-secrets-gate test-pwsh-profile check check-fast aliases-audit
+.PHONY: help tools lint lint-agents test test-syntax test-git-hooks test-secrets-gate test-pwsh-profile test-agents-yaml-migration check check-fast aliases-audit
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "%-13s %s\n", $$1, $$2}'
@@ -61,7 +61,7 @@ tools: ## Install the pinned chezmoi, chezmoi-dots and agents into TOOLS_DIR (de
 lint: ## shellcheck, validate JSON, lint registries, templates, and agents config
 	shellcheck -s bash -e SC1090,SC1091 $(SHELLCHECK_EXCLUDES) $(RC)
 	shellcheck -s sh $(HOOK_FILES)
-	shellcheck -s bash tests/git-hooks.sh tests/secrets-gate.sh
+	shellcheck -s bash tests/git-hooks.sh tests/secrets-gate.sh tests/agents-yaml-migration.sh
 	@for f in $(JSON); do jq empty "$$f" || { echo "invalid JSON: $$f"; exit 1; }; done
 	@$(MAKE) --no-print-directory lint-agents
 	$(DOTS) lint
@@ -84,27 +84,30 @@ lint-agents:
 		p=$$([ $$w = true ] && echo work || echo personal); \
 		data="{\"work\":$$w,\"light\":false,\"harnesses\":$$(echo $(HARNESSES) | jq -R -c 'split(" ")')}"; \
 		chezmoi --config "$$t/chezmoi.toml" --source "$(CURDIR)" execute-template --override-data "$$data" \
-			< $(SRC)/.chezmoitemplates/agents-config.toml > "$$t/config-$$p.toml" || { rc=1; break; }; \
-		for l in $$($(AGENTS) config show -json -file "$$t/config-$$p.toml" | jq -r '.instructions.layers | keys[]'); do \
+			< $(SRC)/.chezmoitemplates/agents-config.yaml > "$$t/config-$$p.yaml" || { rc=1; break; }; \
+		for l in $$($(AGENTS) config show -json -file "$$t/config-$$p.yaml" | jq -r '.instructions.layers | keys[]'); do \
 			src="$(SRC)/dot_config/agents/instructions/$$l.md"; \
 			if [ -f "$$src" ]; then cp "$$src" "$$t/agents/instructions/"; else : > "$$t/agents/instructions/$$l.md"; fi; \
 		done; \
 		echo "agents check ($$p)"; \
-		$(AGENTS) check -file "$$t/config-$$p.toml" -profile $$p -harnesses "$$hs" && \
-		$(AGENTS) prompt check -file "$$t/config-$$p.toml" -profile $$p -harnesses "$$hs" >/dev/null || { rc=1; break; }; \
+		$(AGENTS) check -file "$$t/config-$$p.yaml" -profile $$p -harnesses "$$hs" && \
+		$(AGENTS) prompt check -file "$$t/config-$$p.yaml" -profile $$p -harnesses "$$hs" >/dev/null || { rc=1; break; }; \
 	done; \
 	rm -r "$$t"; exit $$rc
 
 aliases-audit: ## List live shell aliases the registry does not account for
 	$(DOTS) audit aliases
 
-test: test-syntax test-git-hooks test-secrets-gate test-pwsh-profile ## Syntax-check shells and run the repository tests
+test: test-syntax test-git-hooks test-secrets-gate test-pwsh-profile test-agents-yaml-migration ## Syntax-check shells and run the repository tests
 
 test-git-hooks: ## Test the global git hooks (stub gitleaks, throwaway repos)
 	bash tests/git-hooks.sh
 
 test-secrets-gate: ## Test when chezmoi manages the env secrets files (stub binaries, chezmoi managed)
 	bash tests/secrets-gate.sh
+
+test-agents-yaml-migration: ## Preview cross-OS agents config migration without applying changes
+	bash tests/agents-yaml-migration.sh
 
 test-pwsh-profile: ## Test Windows PowerShell profile links in an isolated Documents fixture
 	@if command -v pwsh >/dev/null 2>&1; then \

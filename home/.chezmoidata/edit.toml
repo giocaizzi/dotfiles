@@ -70,8 +70,8 @@ check = ["ssh", "-G", "-F", "{file}", "localhost"]
 # No check: checks run as an argv without a shell, so rendering the template and piping it to
 # `agents check -file -` cannot be expressed; `make lint` and the apply script validate it.
 [edit."agents/config"]
-desc = "Universal AI agents harness configuration (rendered to ~/.config/agents/config.toml)"
-source = ".chezmoitemplates/agents-config.toml"
+desc = "Universal AI agents harness configuration (rendered to ~/.config/agents/config.yaml)"
+source = ".chezmoitemplates/agents-config.yaml"
 
 # --- Apps ---
 [edit."vscode/settings"]

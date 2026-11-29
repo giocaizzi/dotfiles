@@ -1,6 +1,6 @@
-{{- $lsp := (includeTemplate "agents-config.toml" . | fromToml).lsp | default dict -}}
-" Language servers for yegappan/lsp. Rendered from [lsp.servers.*] in
-" .chezmoitemplates/agents-config.toml: edit the servers there, not here.
+{{- $lsp := (includeTemplate "agents-config.yaml" . | fromYaml).lsp | default dict -}}
+" Language servers for yegappan/lsp. Rendered from lsp.servers in
+" .chezmoitemplates/agents-config.yaml: edit the servers there, not here.
 " Installed as plugin/lsp.vim, so it loads before pack/*/start; the plugin fires
 " `User LspSetup` once when it enables itself (on VimEnter).
 let s:servers = json_decode('{{ ternary (get $lsp "servers" | default dict) dict (get $lsp "enabled" | default false) | toJson | replace "'" "''" }}')

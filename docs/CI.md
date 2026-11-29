@@ -23,7 +23,8 @@ files remain LF through `.gitattributes`.
 | `test-git-hooks` | `tests/git-hooks.sh`: the global git hooks against throwaway repos, with a stub `gitleaks` |
 | `test-secrets-gate` | `tests/secrets-gate.sh`: when `.chezmoiignore` lets chezmoi manage the env secrets files (project ID, `bws`, `chezmoi-dots` version), checked read-only with `chezmoi managed` and stub binaries; a case marked `xfail` is a known gap and fails the run once it passes (skipped on Windows) |
 | `test-pwsh-profile` | `tests/pwsh-profile.ps1`: render the Windows profile-link script and test creation, idempotence, owned duplicate cleanup and preservation in an isolated Documents fixture (Windows only; skips on Unix) |
-| `test` | `test-syntax` + `test-git-hooks` + `test-secrets-gate` + `test-pwsh-profile` |
+| `test-agents-yaml-migration` | `tests/agents-yaml-migration.sh`: read-only native removal previews for darwin/linux/windows × full/light; protects ignored light-machine configs, opposite-OS configs and instruction files |
+| `test` | `test-syntax` + `test-git-hooks` + `test-secrets-gate` + `test-pwsh-profile` + `test-agents-yaml-migration` |
 | `aliases-audit` | not in `check`: lists aliases live in this machine's zsh and bash that the registry does not account for |
 | `check` | `lint` + `test` |
 | `check-fast` | `lint` + `test-syntax`: the agent stop hook (guard plugin) runs it instead of `check`; run `make check` before pushing |
