@@ -484,7 +484,6 @@ expand_env = true
 
 [profiles.personal.mcp.workspaces.ops.servers]
 firefly = { url = "https://mcp-connector-firefly.${MCP_CONNECTOR_ACCOUNT}.workers.dev/mcp" }
-firefly-admin = { url = "https://mcp-connector-firefly.${MCP_CONNECTOR_ACCOUNT}.workers.dev/mcp?toolset=admin" }
 grafana = { url = "https://mcp-connector-grafana.${MCP_CONNECTOR_ACCOUNT}.workers.dev/mcp" }
 greenhouse = { url = "https://mcp-connector-greenhouse.${MCP_CONNECTOR_ACCOUNT}.workers.dev/mcp" }
 n8n = { url = "https://mcp-connector-n8n.${MCP_CONNECTOR_ACCOUNT}.workers.dev/mcp" }
