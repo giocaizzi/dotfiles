@@ -439,6 +439,13 @@ The template enables OMP's `extensionRenderers.assistantText` for the native HUD
 This only changes TUI drawing; stored replies, exports and model context retain
 the original text.
 
+OMP's `tools.commands` is `false`: Bash remains available, while other tools are
+exposed directly rather than mounted as Bash commands. This adds tool definitions
+to the model context, but keeps staged actions inside the native Guard hook on
+OMP 19.2.1. Apply the agents template and restart OMP; verify with
+`omp config get tools.commands --json`. Restoring Bash-mounted commands requires
+disabling native Guard first; see its [setup and rollback](https://github.com/giocaizzi/harness/blob/main/docs/compatibility.md#guard-setup).
+
 OMP follows the same Catppuccin pair as the terminal: `dark-catppuccin` (Mocha)
 and `light-catppuccin` (Latte). These are OMP's built-in theme IDs; the terminal's
 reported appearance selects the slot. Change them in the agents template, then

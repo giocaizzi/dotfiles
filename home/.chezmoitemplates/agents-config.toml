@@ -441,6 +441,9 @@ otlpExportEnabled = false
 dark = "dark-catppuccin"
 light = "light-catppuccin"
 
+[harness.omp.settings.tools]
+commands = false
+
 [harness.pi.settings]
 tuiMode = "fullscreen"
 
