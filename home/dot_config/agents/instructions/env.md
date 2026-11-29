@@ -6,6 +6,8 @@
 - Tools: packages come from {{ .vars.package_source }}, through that list only; never an ad-hoc `{{ .vars.install_command }}`. One-off tools run without installing (`uvx`, `npx`, `docker run`). Propose, never add on your own, a tool for the list once it was needed in two separate sessions or a repo's standard requires it.
 - Assume {{ range $i, $t := .vars.tools }}{{ if $i }}, {{ end }}`{{ $t }}`{{ end }} are available; prefer them (e.g. `jq` for JSON) over hand-rolled parsing.
 {{- if ne .profile "work" }}
+- `agents` is a CLI for managing AI Agents on this machine.
+- `dots` is a chezmoi-plugin to quickly manage chezmoi configuration with editor capabilities.
 
 # Own org (`giocaizzi`)
 
