@@ -416,7 +416,7 @@ harness:
     settings:
       terminalTitleFromRename: true
       skipWorkflowUsageWarning: true
-      theme: "dark"
+      theme: "custom:hud:catppuccin-mocha"
       remoteControlAtStartup: false
       inputNeededNotifEnabled: true
       agentPushNotifEnabled: true
@@ -463,6 +463,10 @@ harness:
             soundCacheExpiring: "off"
             soundCacheExpired: "off"
             soundSubagent: "off"
+        "hud@giocaizzi-harness":
+          options:
+            toolCardFill: false
+            toolCardBorder: "single"
   copilot:
     settings:
       inlineImages: false
