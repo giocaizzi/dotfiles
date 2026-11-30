@@ -426,7 +426,7 @@ exe = true
 
 [release.agents]
 # Universal AI Agent Harness Manager standalone CLI, released by github.com/giocaizzi/agents
-version = "0.6.0"
+version = "0.6.1"
 url = "https://github.com/giocaizzi/agents/releases/download/v{version}/agents_{version}_{target}"
 type = "file"
 exe = true
@@ -439,11 +439,11 @@ exe = true
 "windows/amd64" = "windows_amd64.exe"
 
 [release.agents.sha256]
-"darwin/amd64" = "d508950646e363c0e0771eeb99dc4b290bd483496754b0880ebc06edff0c291e"
-"darwin/arm64" = "5c128f269212d6f1689830a46a2a314e2a3b6e8380c54bca8737177f6c3ea5f8"
-"linux/amd64" = "ba10f56911ea6135d9d8450434d02dd36c7cac3a3ba4ef43a1117ba6694ea3d9"
-"linux/arm64" = "8609b744a0713c966113cc9d95a90bd0986fb9db62b0f5421aa558cc099234d0"
-"windows/amd64" = "f5560667b87bde3f483e89849081237bbf2086d3c6da25d8f9f374e7f4b5a9b9"
+"darwin/amd64" = "e8c5fe4e839ef5e99966785711bd6bd71369339f38975ff5254003e751e3b952"
+"darwin/arm64" = "77ee171e1ff5499c81632bf1b7d20757cf6408f8b0519bee71be65c598dd32df"
+"linux/amd64" = "2a459aff4cde908e4ff7fbd0d0727d7ddf6a8259ba98e2c71a85e830c953ec36"
+"linux/arm64" = "e433570fbd72fb8d40fd874f9005eecc950647ad50cd74323dabf8846a94be82"
+"windows/amd64" = "718acf027c4a814481572899a96b282733013a241573a9c2c3e8658d19051b1f"
 
 [release.golangci-lint]
 roles = ["personal"]
