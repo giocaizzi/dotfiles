@@ -384,6 +384,14 @@ plugins:
       - "opencode"
       - "pi"
       - "omp"
+    mesh:
+      - "claude"
+      - "copilot"
+      - "codex"
+      - "antigravity"
+      - "opencode"
+      - "pi"
+      - "omp"
     python:
       - "claude"
       - "copilot"
