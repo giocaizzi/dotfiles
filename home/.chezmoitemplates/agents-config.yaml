@@ -522,6 +522,8 @@ harness:
     settings:
       extensionRenderers:
         assistantText: true
+      # OMP only: hide thinking; models.show_thinking_summaries stays on for the other harnesses.
+      hideThinkingBlock: true
       providers:
         cacheRetention: "long"
       statusLine:
