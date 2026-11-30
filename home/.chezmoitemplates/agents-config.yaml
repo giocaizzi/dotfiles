@@ -535,7 +535,8 @@ harness:
       telemetry:
         otlpExportEnabled: false
       theme:
-        dark: "dark-catppuccin"
+        # Custom: dark-catppuccin with a blue accent (home/dot_omp/agent/themes).
+        dark: "catppuccin-blue"
         light: "light-catppuccin"
       tools:
         commands: false
