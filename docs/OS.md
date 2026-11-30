@@ -14,6 +14,7 @@ How each managed file maps to its destination per OS. Canonical sources live und
 | `.chezmoidata/aliases.toml` (+ `.aliases.private.toml.age`) | `~/.config/shell/aliases.sh`, `~/.config/shell/omz-aliases.zsh` | `~/.config/shell/aliases.sh`                   | `~/.config/powershell/aliases.ps1` (+ `~/.config/shell/aliases.sh` for Git Bash)   |
 | `dot_config/git/config.tmpl`                         | `~/.config/git/config`                                      | `~/.config/git/config`                         | `~/.config/git/config`                                                             |
 | `dot_config/oh-my-posh/theme.omp.json`               | `~/.config/oh-my-posh/theme.omp.json`                       | same                                           | same                                                                               |
+| `dot_omp/agent/themes/catppuccin-blue.json` (where `omp` is a selected harness) | `~/.omp/agent/themes/catppuccin-blue.json` ([OMP theme](#ai-agent-configuration)) | same | same |
 | `dot_config/vim/vimrc`                               | `~/.config/vim/vimrc`                                       | same                                           | `~/vimfiles/vimrc` (symlink)                                                       |
 | Vim native packages (`catppuccin`, `previm`, `mermaid`) | `~/.config/vim/pack/`                                  | same                                           | `~/vimfiles/pack/`                                                                 |
 | `dot_config/git/{ignore,commit-template}`            | `~/.config/git/`                                            | same                                           | same                                                                               |
@@ -448,11 +449,25 @@ OMP 19.2.1. Apply the agents template and restart OMP; verify with
 `omp config get tools.commands --json`. Restoring Bash-mounted commands requires
 disabling native Guard first; see its [setup and rollback](https://github.com/giocaizzi/harness/blob/main/docs/compatibility.md#guard-setup).
 
-OMP follows the same Catppuccin pair as the terminal: `dark-catppuccin` (Mocha)
-and `light-catppuccin` (Latte). These are OMP's built-in theme IDs; the terminal's
-reported appearance selects the slot. Change them in the agents template, then
-apply `~/.config/agents` and run `agents apply`, rather than editing OMP's live
-`config.yml`.
+OMP follows the same Catppuccin pair as the terminal: `catppuccin-blue` (Mocha)
+and `light-catppuccin` (Latte); the terminal's reported appearance selects the slot.
+`light-catppuccin` is OMP's built-in theme; `catppuccin-blue` is a custom theme,
+`home/dot_omp/agent/themes/catppuccin-blue.json`: OMP's built-in `dark-catppuccin`
+with Catppuccin blue (`#89b4fa`) in two places, matching the Claude Code `hud` theme:
+the `accent` token (mauve in the built-in) and `terminal.ansi[2]` (green), the slot
+`tui.colorfulMarkdown` draws inline code with. That slot is the only way to recolour
+inline code while keeping colorful headings, bold, italic and table headers; turning
+`colorfulMarkdown` off would use `mdCode` but draw every heading in `mdHeading` and
+bold/italic uncoloured. The slot also feeds subagent name colours (green is still
+offered through the bright slot) and a host that paints the terminal from the theme.
+Its name differs from every built-in because OMP's built-ins win a name collision. `agents` writes no theme files, so chezmoi deploys it
+to `~/.omp/agent/themes/` (every OS), only where `omp` is a selected harness
+(`.chezmoiignore`). Change the slots in the agents template, then apply
+`~/.config/agents` and run `agents apply`, rather than editing OMP's live
+`config.yml`; change the theme file in the source and `chezmoi apply` (OMP reloads
+a custom theme on save). To refresh it from a new OMP release, take
+`dark-catppuccin` from `packages/tui/src/theme/data/defaults.json` at the release
+tag and keep the three-line difference (`name`, `colors.accent`, `terminal.ansi[2]`).
 
 - **New plugin upstream:** add `<name> = [harnesses]` under `[plugins.enabled]` (`dots agents/config`), `chezmoi apply`.
 - **Plugin removed upstream:** delete its key, apply; disable or uninstall it by hand where the harness keeps it.

@@ -120,6 +120,12 @@ Library/Application Support/Code
 AppData/Roaming/Code
 {{ end }}
 
+# OMP custom themes (~/.omp/agent/themes, every OS): only where `omp` is a selected
+# harness. agents writes OMP's config.yml but no theme files, so chezmoi deploys them.
+{{ if not (has "omp" (includeTemplate "harnesses" . | splitList " ")) }}
+.omp
+{{ end }}
+
 # Links to the Go toolchain release ([release.go] in .chezmoidata/packages.toml):
 # only where that release is installed (Linux personal machines).
 {{ if not (hasKey (includeTemplate "releases" . | fromJson) "go") }}
