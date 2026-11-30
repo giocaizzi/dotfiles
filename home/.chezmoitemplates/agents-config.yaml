@@ -421,6 +421,8 @@ harness:
       inputNeededNotifEnabled: true
       agentPushNotifEnabled: true
       skillListingBudgetFraction: 0.03
+      # Claude only: hide thinking; models.show_thinking_summaries stays on for the other harnesses.
+      showThinkingSummaries: false
       env:
         CLAUDE_CODE_SUBAGENT_MODEL: "sonnet"
       statusLine:
