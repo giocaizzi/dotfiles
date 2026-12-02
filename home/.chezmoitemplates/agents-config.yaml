@@ -546,6 +546,9 @@ harness:
         light: "light-catppuccin"
       tools:
         commands: false
+      tui:
+        # ui.tui_mode maps to Claude only; OMP reads its own key.
+        screen: "fullscreen"
 
 os:
   windows:
