@@ -127,3 +127,7 @@ message = "pipx is not used here, use uv: uv tool install <pkg> | uvx <pkg> | uv
 "lib:*" = false          # l, ll, la, md, rd, 1-9, -, _, grep, nocorrect wrappers
 "plugins:docker" = true  # dps, dr, dst, ... (~50 docker shortcuts)
 "plugins:gh" = true      # completion only, no aliases
+
+# --- AI harnesses ---
+[alias.copilot]
+cmd = "copilot --allow-all"
