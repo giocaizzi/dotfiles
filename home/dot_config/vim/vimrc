@@ -6,6 +6,7 @@ if index(g:markdown_fenced_languages, 'mermaid') < 0
 endif
 syntax on
 filetype plugin indent on
+let g:hardtime_default_on = 1
 if has('termguicolors')
   set termguicolors
 endif

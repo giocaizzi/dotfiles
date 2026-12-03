@@ -30,6 +30,18 @@
     clone.args = ["--depth", "1"]
     pull.args = ["--ff-only"]
 
+# Hardtime — limits repeated basic movement keys.
+{{- if eq .chezmoi.os "windows" }}
+["vimfiles/pack/hardtime/start/vim-hardtime"]
+{{- else }}
+[".config/vim/pack/hardtime/start/vim-hardtime"]
+{{- end }}
+    type = "git-repo"
+    url = "https://github.com/takac/vim-hardtime.git"
+    refreshPeriod = "168h"
+    clone.args = ["--depth", "1"]
+    pull.args = ["--ff-only"]
+
 # Markdown preview and Mermaid syntax — native Vim packages. Previm includes
 # Mermaid rendering assets; mermaid.vim supplies syntax and indentation for
 # standalone diagram files and Markdown fenced blocks.

@@ -16,7 +16,7 @@ How each managed file maps to its destination per OS. Canonical sources live und
 | `dot_config/oh-my-posh/theme.omp.json`               | `~/.config/oh-my-posh/theme.omp.json`                       | same                                           | same                                                                               |
 | `dot_omp/agent/themes/catppuccin-blue.json` (where `omp` is a selected harness) | `~/.omp/agent/themes/catppuccin-blue.json` ([OMP theme](#ai-agent-configuration)) | same | same |
 | `dot_config/vim/vimrc`                               | `~/.config/vim/vimrc`                                       | same                                           | `~/vimfiles/vimrc` (symlink)                                                       |
-| Vim native packages (`catppuccin`, `previm`, `mermaid`) | `~/.config/vim/pack/`                                  | same                                           | `~/vimfiles/pack/`                                                                 |
+| Vim native packages (`catppuccin`, `previm`, `mermaid`, `hardtime`) | `~/.config/vim/pack/`                         | same                                           | `~/vimfiles/pack/`                                                                 |
 | `dot_config/git/{ignore,commit-template}`            | `~/.config/git/`                                            | same                                           | same                                                                               |
 | `dot_profile`, `dot_bashrc`, `dot_bash_profile`      | `~/.profile`, `~/.bashrc`, `~/.bash_profile`                | same                                           | same (used by Git Bash / WSL)                                                      |
 | `dot_zshrc`, `dot_zprofile`                          | `~/.zshrc`, `~/.zprofile`                                   | — (ignored)                                    | — (ignored)                                                                        |
@@ -56,6 +56,8 @@ Declarative upstream sources cloned/fetched by chezmoi on `apply`, refreshed per
 | ------------------------------------------------------ | ----------------------------------------- | :---: | :---: | :-----: |
 | `~/.config/vim/pack/catppuccin/start/catppuccin/`      | `github.com/catppuccin/vim`               |  ✓    |  ✓    |   —     |
 | `~/vimfiles/pack/catppuccin/start/catppuccin/`         | `github.com/catppuccin/vim`               |  —    |  —    |   ✓     |
+| `~/.config/vim/pack/hardtime/start/vim-hardtime/`      | `github.com/takac/vim-hardtime`           |  ✓    |  ✓    |   —     |
+| `~/vimfiles/pack/hardtime/start/vim-hardtime/`         | `github.com/takac/vim-hardtime`           |  —    |  —    |   ✓     |
 | `~/.config/vim/pack/lsp/start/lsp/`                    | `github.com/yegappan/lsp` (pinned commit archive) |  ✓ (not light) |  ✓ (not light) |   —     |
 | `~/vimfiles/pack/lsp/start/lsp/`                       | `github.com/yegappan/lsp` (pinned commit archive) |  —    |  —    |   ✓ (not light) |
 | `~/.config/vim/pack/markdown/start/{previm,mermaid}/` | `github.com/previm/previm`, `github.com/mracos/mermaid.vim` | ✓ | ✓ | — |
@@ -74,6 +76,10 @@ The Vim LSP client is pinned by commit SHA and checksum in the URL: `chezmoi dot
 Open a Markdown preview in the default browser with `:PrevimOpen`; it refreshes after each buffer update. Previm renders fenced `mermaid` blocks without Node or another converter, while `mermaid.vim` provides syntax and indentation for Markdown fences and `.mmd` / `.mermaid` files. `:PrevimRefresh` forces an update and `:PrevimWipeCache` removes generated previews.
 
 Previews are created under the user's cache directory (`%LOCALAPPDATA%\vim\previm` on Windows, `~/Library/Caches/vim/previm` on macOS, and `$XDG_CACHE_HOME/vim/previm` or `~/.cache/vim/previm` on Linux). They require `start`, `open`, or `xdg-open` respectively; headless systems retain syntax support but cannot open a browser preview.
+
+### Vim Hardtime
+
+`takac/vim-hardtime` is enabled by default to limit repeated basic movement keys. Use `:HardTimeOff`, `:HardTimeOn`, or `:HardTimeToggle` to control it.
 
 ## Asymmetries (by design)
 
