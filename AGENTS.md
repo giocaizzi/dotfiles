@@ -85,7 +85,7 @@ All tools use [**Catppuccin**](https://github.com/catppuccin) (Mocha dark / Latt
 
 **Sources of truth (edit these, then `chezmoi apply`):**
 - `dot_config/oh-my-posh/theme.omp.json` — oh-my-posh prompt. Same convention as the Claude status line: every part `[icon value]` (dim overlay0 brackets, one Nerd Font icon, value coloured by role), one space apart, rows led by `┌`/`├`/`└`. Segment settings go under `properties` (oh-my-posh ignores an `options` key).
-- `.chezmoitemplates/agents-config.yaml` `harness.claude.settings` — Claude Code statusline (drawn by `hud`'s `hooks/statusline.mjs`, harness repo), theme (`"theme": "custom:hud:catppuccin-mocha"`, a `hud` theme) and `hud`'s `pluginConfigs` options, written by `agents apply`
+- `.chezmoitemplates/agents-config.yaml` `harness.claude.settings` — theme (`"theme": "custom:hud:catppuccin-mocha"`, a `hud` theme) and `hud`'s `pluginConfigs` options, written by `agents apply`
 - `dot_config/ghostty/config` — `theme = dark:Catppuccin Mocha,light:Catppuccin Latte`
 - `dot_config/windows-terminal/settings.json` — schemes + `"colorScheme": "Catppuccin Mocha"`
 - `dot_config/tmux/tmux.conf` — status line and borders
