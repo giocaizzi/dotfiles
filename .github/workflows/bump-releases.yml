@@ -28,7 +28,7 @@ jobs:
         with:
           persist-credentials: false
       # `version` must equal the release in the ref comment: move both together.
-      - uses: giocaizzi/chezmoi-dots/.github/actions/pkg-bump@85d96977094d4862d60b804b6b87627108637adc # v0.4.1
+      - uses: giocaizzi/chezmoi-dots/.github/actions/pkg-bump@e1ffc2fb6987c7159e505c84c123251a698cf0c8 # v0.5.0
         with:
           version: 0.4.1
           source-dir: home
