@@ -372,13 +372,13 @@ target = { "linux/amd64" = "amd64", "linux/arm64" = "arm64" }
 
 [release.goreleaser]
 roles = ["personal"]
-version = "2.20.3"
+version = "2.20.5"
 url = "https://github.com/goreleaser/goreleaser/releases/download/v{version}/goreleaser_Linux_{target}.tar.gz"
 target = { "linux/amd64" = "x86_64", "linux/arm64" = "arm64" }
 
 [release.goreleaser.sha256]
-"linux/amd64" = "a36d5d7d07a5e538e052cef2a9f93f1cd4af493cf5a3712b9177c1ebe360f0e7"
-"linux/arm64" = "cfce0afc7bcc14447df211cc10c0012cfc395646070bcf23e840b16cbce6d204"
+"linux/amd64" = "ec0820f23721d75a7ab89286ef21d5bcc4693c499c8a4e2872de34bc7289fa7f"
+"linux/arm64" = "c2abfb9d843cf9883274678ad169633c3c27889c531d72c814241b1032026eb3"
 
 [release.syft]
 roles = ["personal"]
@@ -392,14 +392,14 @@ target = { "linux/amd64" = "amd64", "linux/arm64" = "arm64" }
 
 [release.glab]
 roles = ["work"]
-version = "1.133.0"
+version = "1.135.0"
 url = "https://gitlab.com/gitlab-org/cli/-/releases/v{version}/downloads/glab_{version}_linux_{target}.tar.gz"
 path = "bin/glab"
 target = { "linux/amd64" = "amd64", "linux/arm64" = "arm64" }
 
 [release.glab.sha256]
-"linux/amd64" = "b17f858b8d700f1607f8ec02fe092a455da6a8dd18dac3eb6ccb09db1befd4bf"
-"linux/arm64" = "a529fd254824b0f3f8d2350080c9b46633b67ff3e2b11455836d7a680c498b09"
+"linux/amd64" = "45d86ac243d76370c5c9e0bcd7766e4fe3096b842a871acf0736d94c8a9a6536"
+"linux/arm64" = "00420e2354523f5e587e45ee3b396a545d4cca3ab9f1c04b35b2ef5117c271e9"
 
 [release.chezmoi-dots]
 # The `chezmoi dots` companion plugin, released by github.com/giocaizzi/chezmoi-dots
@@ -458,13 +458,13 @@ target = { "linux/amd64" = "amd64", "linux/arm64" = "arm64" }
 
 [release.terraform]
 requires = "terraform"
-version = "1.17.2"
+version = "1.17.3"
 url = "https://releases.hashicorp.com/terraform/{version}/terraform_{version}_linux_{target}.zip"
 target = { "linux/amd64" = "amd64", "linux/arm64" = "arm64" }
 
 [release.terraform.sha256]
-"linux/amd64" = "e6f16b2f0b137ee5729caa8c4e79a3bae4ee261acd198a1fcfa8584a6296605b"
-"linux/arm64" = "858e08c181a76b6b223e8c767a8e983922eebe2d062db949a2de66ce040c368c"
+"linux/amd64" = "c020da3e2b9e6ab1484119034bfe4233aa2b1669fc10e2455edded020ccd0510"
+"linux/arm64" = "f776c79bfd8ab9c2ddef36a2a2c27b8b44f9cd0ab56f7e6ce1e39e5884a985db"
 
 [release.terraform-ls]
 requires = "terraform"
