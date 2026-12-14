@@ -315,7 +315,7 @@ versionCmd = ["{dest}", "--version"]
 [release.bw]
 # Bitwarden password-manager CLI on Linux (macOS and Windows: [package.bitwarden-cli]).
 # The OSS build from the bitwarden/clients cli-v* releases; the zip holds the bare bw binary.
-version = "2026.11.1"
+version = "2026.11.2"
 url = "https://github.com/bitwarden/clients/releases/download/cli-v{version}/bw-oss-{target}-{version}.zip"
 roles = ["personal"]
 
@@ -324,8 +324,8 @@ roles = ["personal"]
 "linux/arm64" = "linux-arm64"
 
 [release.bw.sha256]
-"linux/amd64" = "242d77fa741230cbc2f4972eecfc709c73e431cb46adfbd6dade1f367e5a5262"
-"linux/arm64" = "02682ca2198ebe10072e33e27964bf33a964c53910657a568ebcf419c3800f3f"
+"linux/amd64" = "c03ed7f6612a39e9850b53db9154358e301679a162b06f31acd428be3fa6bd88"
+"linux/arm64" = "77edb199cba34305152e1d145704d44d64e175870c67872a054ab4e041e48ebb"
 
 [release.gitleaks]
 version = "8.30.1"
@@ -346,19 +346,19 @@ target = { "linux/amd64" = "amd64", "linux/arm64" = "arm64" }
 "linux/arm64" = "325e971b6ba9bfa504672e29be93c24981eeb1c07576d730e9f7c8805afff0c6"
 
 [release.hadolint]
-version = "2.15.1"
+version = "2.16.1"
 url = "https://github.com/hadolint/hadolint/releases/download/v{version}/hadolint-linux-{target}"
 type = "file"
 target = { "linux/amd64" = "x86_64", "linux/arm64" = "arm64" }
 
 [release.hadolint.sha256]
-"linux/amd64" = "c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507"
-"linux/arm64" = "f6198ef8090f404dbb771abfee086eb8c48ac177f30da7fd3510aca35b344b5d"
+"linux/amd64" = "a61d39d96e6567f80066a978f37374116392ebae7024f1e09130eb1c96402244"
+"linux/arm64" = "1456de767eff1cdd566a4a2f73d600f98d9f7af7e010212de98b40a02e02802e"
 
 [release.go]
 # Official toolchain (apt's golang-go lags), per user.
 roles = ["personal"]
-version = "1.27.4"
+version = "1.27.5"
 versionCmd = ["{dest}/bin/go", "version"]
 url = "https://go.dev/dl/go{version}.linux-{target}.tar.gz"
 type = "archive"
@@ -367,18 +367,18 @@ stripComponents = 1
 target = { "linux/amd64" = "amd64", "linux/arm64" = "arm64" }
 
 [release.go.sha256]
-"linux/amd64" = "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840"
-"linux/arm64" = "3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92"
+"linux/amd64" = "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91"
+"linux/arm64" = "6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb"
 
 [release.goreleaser]
 roles = ["personal"]
-version = "2.20.5"
+version = "2.20.6"
 url = "https://github.com/goreleaser/goreleaser/releases/download/v{version}/goreleaser_Linux_{target}.tar.gz"
 target = { "linux/amd64" = "x86_64", "linux/arm64" = "arm64" }
 
 [release.goreleaser.sha256]
-"linux/amd64" = "ec0820f23721d75a7ab89286ef21d5bcc4693c499c8a4e2872de34bc7289fa7f"
-"linux/arm64" = "c2abfb9d843cf9883274678ad169633c3c27889c531d72c814241b1032026eb3"
+"linux/amd64" = "73322553fcadde34cb79b8f889d97f08065d9eb33d54aa99a14500fd3c3def02"
+"linux/arm64" = "c2186d626995175f51927d895e2a596dd2cf9da3be076349a39a20e7e0562b1b"
 
 [release.syft]
 roles = ["personal"]
@@ -392,14 +392,14 @@ target = { "linux/amd64" = "amd64", "linux/arm64" = "arm64" }
 
 [release.glab]
 roles = ["work"]
-version = "1.135.0"
+version = "1.139.0"
 url = "https://gitlab.com/gitlab-org/cli/-/releases/v{version}/downloads/glab_{version}_linux_{target}.tar.gz"
 path = "bin/glab"
 target = { "linux/amd64" = "amd64", "linux/arm64" = "arm64" }
 
 [release.glab.sha256]
-"linux/amd64" = "45d86ac243d76370c5c9e0bcd7766e4fe3096b842a871acf0736d94c8a9a6536"
-"linux/arm64" = "00420e2354523f5e587e45ee3b396a545d4cca3ab9f1c04b35b2ef5117c271e9"
+"linux/amd64" = "29450bcad663009f2d8ba8cd22ecf0898ab57b78e73ec4761bdf3d957665c0ba"
+"linux/arm64" = "6c280a43a65e65ea7fa61a3007dcf80a62815f9dc14b55f03991a33f70324c6e"
 
 [release.chezmoi-dots]
 # The `chezmoi dots` companion plugin, released by github.com/giocaizzi/chezmoi-dots
@@ -447,14 +447,14 @@ exe = true
 
 [release.golangci-lint]
 roles = ["personal"]
-version = "2.15.0"
+version = "2.16.0"
 url = "https://github.com/golangci/golangci-lint/releases/download/v{version}/golangci-lint-{version}-linux-{target}.tar.gz"
 path = "golangci-lint-{version}-linux-{target}/golangci-lint"
 target = { "linux/amd64" = "amd64", "linux/arm64" = "arm64" }
 
 [release.golangci-lint.sha256]
-"linux/amd64" = "9b7fe6a6bf6334b98decf8d86b11415ea7889afdabdd1959fdce23af2a9ebcea"
-"linux/arm64" = "b4d8f17068b35ee6060cc2f69a16fb48740d706fbba81661c318649c114a6998"
+"linux/amd64" = "9bb2f6f4a1d527a30f4dbf185efcb6435e86578f3bef62eb0a476467ca15e758"
+"linux/arm64" = "528fd13315d32c624407cbd1f8e0193cbb469c3911ff5c998fbc5a40091e1066"
 
 [release.terraform]
 requires = "terraform"
