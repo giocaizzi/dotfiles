@@ -363,5 +363,6 @@
   ],
   // --- Terminal Performance ---
   "terminal.integrated.mouseWheelScrollSensitivity": 3,
-  "terminal.integrated.gpuAcceleration": "off"
+  "terminal.integrated.gpuAcceleration": "off",
+  "claudeCode.newLook": true
 }

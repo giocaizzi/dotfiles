@@ -39,12 +39,5 @@ foreach ($dir in "PowerShell", "WindowsPowerShell") {
         Write-Host "Linked $link -> $target"
     }
 
-    $legacy = Join-Path $docs "$dir\Microsoft.PowerShell_profile.ps1"
-    $legacyItem = Get-Item -LiteralPath $legacy -Force -ErrorAction SilentlyContinue
-    if ($legacyItem -and $legacyItem.LinkType -eq "SymbolicLink" -and
-        (Get-ResolvedLinkTarget $legacy @($legacyItem.Target)[0]) -eq $target) {
-        Remove-Item -LiteralPath $legacy -Force
-        Write-Host "Removed duplicate profile link $legacy"
-    }
 }
 {{ end -}}

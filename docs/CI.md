@@ -18,13 +18,15 @@ files remain LF through `.gitattributes`.
 | Target | Does |
 |---|---|
 | `tools` | not in `check`: installs the pinned `chezmoi`, `chezmoi-dots` and `agents` (linux/amd64) into `TOOLS_DIR` (default `.tools/bin`, gitignored; CI passes `TOOLS_DIR="$HOME/.local/bin"`) |
-| `lint` | `shellcheck` on the bash rc files, the global git hooks and the `tests/` scripts; `jq empty` on tracked JSON; `chezmoi dots lint` (below); `agents check` and `agents prompt check` on the rendered agents config (layers listed by `agents config show`; encrypted ones are empty stand-ins) |
+| `lint` | `shellcheck` on the shell rc files, hooks, `tools/` and `tests/` scripts; `jq empty` on tracked JSON; `chezmoi dots lint` (below); `agents check` and `agents prompt check` on the rendered agents config (layers listed by `agents config show`; encrypted ones are empty stand-ins) |
 | `test-syntax` | `bash -n` on the same shell files, `zsh -n` on `dot_zshrc`, `dot_zprofile` |
 | `test-git-hooks` | `tests/git-hooks.sh`: the global git hooks against throwaway repos, with a stub `gitleaks` |
 | `test-secrets-gate` | `tests/secrets-gate.sh`: when `.chezmoiignore` lets chezmoi manage the env secrets files (project ID, `bws`, `chezmoi-dots` version), checked read-only with `chezmoi managed` and stub binaries; a case marked `xfail` is a known gap and fails the run once it passes (skipped on Windows) |
-| `test-pwsh-profile` | `tests/pwsh-profile.ps1`: render the Windows profile-link script and test creation, idempotence, owned duplicate cleanup and preservation in an isolated Documents fixture (Windows only; skips on Unix) |
-| `test-agents-yaml-migration` | `tests/agents-yaml-migration.sh`: read-only native removal previews for darwin/linux/windows × full/light; protects ignored light-machine configs, opposite-OS configs and instruction files |
-| `test` | `test-syntax` + `test-git-hooks` + `test-secrets-gate` + `test-pwsh-profile` + `test-agents-yaml-migration` |
+| `test-pwsh-profile` | `tests/pwsh-profile.ps1`: render the Windows profile-link script and test creation, idempotence and preservation in an isolated Documents fixture (Windows only; skips on Unix) |
+| `test-windows-bootstrap` | `tests/windows-bootstrap.ps1`: test user PATH setup and IT-managed Azure CLI extension handling with isolated fixtures (Windows only) |
+| `test-make-recipes` | `tests/make-recipes.sh`: verify the extracted installer and agents-lint helpers using isolated fixtures |
+| `test-tmux-template` | `tests/tmux-template.sh`: render Windows, Linux and macOS configs and check platform-specific options |
+| `test` | `test-syntax` + `test-git-hooks` + `test-secrets-gate` + `test-pwsh-profile` + `test-windows-bootstrap` + `test-make-recipes` + `test-tmux-template` |
 | `aliases-audit` | not in `check`: lists aliases live in this machine's zsh and bash that the registry does not account for |
 | `check` | `lint` + `test` |
 | `check-fast` | `lint` + `test-syntax`: the agent stop hook (guard plugin) runs it instead of `check`; run `make check` before pushing |

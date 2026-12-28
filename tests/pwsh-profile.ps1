@@ -67,20 +67,10 @@ try {
     Assert-ProfileLink $fixture
     foreach ($edition in "PowerShell", "WindowsPowerShell") {
         Assert (-not (Test-Path (Join-Path $documents "$edition\Microsoft.PowerShell_profile.ps1"))) `
-            "The legacy profile name should not be created."
+            "The host-specific profile should not be created."
     }
     $repeatOutput = @(& $run)
     Assert ($repeatOutput.Count -eq 0) "Reapplying changed an already-correct profile link."
-
-    # Remove only legacy links to the canonical target, including a relative target.
-    New-Link (Join-Path $documents "PowerShell\Microsoft.PowerShell_profile.ps1") $canonical -Confirm:$false
-    New-Link (Join-Path $documents "WindowsPowerShell\Microsoft.PowerShell_profile.ps1") `
-        '..\..\source\dot_config\powershell\profile.ps1' -Confirm:$false
-    & $run
-    foreach ($edition in "PowerShell", "WindowsPowerShell") {
-        Assert (-not (Test-Path (Join-Path $documents "$edition\Microsoft.PowerShell_profile.ps1"))) `
-            "An owned legacy link remains in $edition."
-    }
 
     # Back up an existing all-hosts file; leave unrelated files, links and backups intact.
     $allHosts = Join-Path $documents "PowerShell\profile.ps1"
@@ -88,8 +78,8 @@ try {
     Set-Content -LiteralPath $allHosts -Value "user profile"
     Set-Content -LiteralPath "$allHosts.bak" -Value "old backup"
     Set-Content -LiteralPath "$allHosts.notes.bak" -Value "unrelated backup"
-    $legacy = Join-Path $documents "WindowsPowerShell\Microsoft.PowerShell_profile.ps1"
-    Set-Content -LiteralPath $legacy -Value "user legacy profile"
+    $hostSpecific = Join-Path $documents "WindowsPowerShell\Microsoft.PowerShell_profile.ps1"
+    Set-Content -LiteralPath $hostSpecific -Value "user host-specific profile"
     $otherTarget = Join-Path $root "other-profile.ps1"
     Set-Content -LiteralPath $otherTarget -Value "# unrelated link target"
     $unrelatedLink = Join-Path $documents "PowerShell\Microsoft.PowerShell_profile.ps1"
@@ -100,10 +90,10 @@ try {
         "The existing all-hosts profile was not backed up."
     Assert ((Get-Content -LiteralPath "$allHosts.notes.bak" -Raw).Trim() -eq "unrelated backup") `
         "An unrelated backup was changed."
-    Assert ((Get-Content -LiteralPath $legacy -Raw).Trim() -eq "user legacy profile") `
-        "An unrelated legacy profile file was changed."
+    Assert ((Get-Content -LiteralPath $hostSpecific -Raw).Trim() -eq "user host-specific profile") `
+        "An unrelated host-specific profile file was changed."
     Assert ((Resolve-Link $unrelatedLink) -eq [IO.Path]::GetFullPath($otherTarget)) `
-        "An unrelated legacy symbolic link was changed."
+        "An unrelated host-specific symbolic link was changed."
 
     Write-Output "PowerShell profile link tests passed."
 }

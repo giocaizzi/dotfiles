@@ -20,9 +20,7 @@ profile.ps1       sources →  ~/.config/powershell/{secrets.ps1, aliases.ps1, c
 ```
 
 On Windows, `chezmoi apply` links the canonical `profile.ps1` into the real Documents
-folder for both PowerShell editions. The setup removes a legacy
-`Microsoft.PowerShell_profile.ps1` only when it is a symbolic link to that same
-canonical file; unrelated files and links are left alone.
+folder for both PowerShell editions. Host-specific profiles are left alone.
 
 ## Files
 
@@ -34,7 +32,7 @@ History lives in `$XDG_STATE_HOME/{bash,zsh}/history`; the zsh completion dump i
 | `dot_bash_profile`                       | Login-shell wrapper → sources `.bashrc` (which sources `.profile` once) | Unix                |
 | `dot_bashrc`                             | Bash: loads `.profile` once, then **returns for non-interactive shells** (`ssh host cmd`, scp, rsync); snippets, history (timestamped), completion, FZF bindings, oh-my-posh | Unix + Git Bash |
 | `dot_zshrc` / `dot_zprofile`             | Zsh: `.zprofile` loads `.profile`; `.zshrc` sets the Oh My Zsh alias sets, loads Oh My Zsh, then the snippets (so registry aliases win), history, FZF bindings, oh-my-posh | macOS only |
-| `dot_config/powershell/profile.ps1`      | PowerShell orchestrator → env (`EDITOR`, `POSH_THEME`, `HOST_METRICS_FILE`), PATH, PSReadLine, sources snippets | Windows             |
+| `dot_config/powershell/profile.ps1`      | PowerShell orchestrator → env (`EDITOR`, `POSH_THEME`, `HOST_METRICS_FILE`), PATH (user-local tools, npm and uv Python), PSReadLine, sources snippets | Windows             |
 | `dot_config/shell/aliases.sh.tmpl`       | POSIX aliases and refused commands (rendered from the registry), `ls` colours, `python` fallback, the edit commands (full machines), `rp5-secrets` (personal Mac) | Unix + Git Bash |
 | `dot_config/shell/omz-aliases.zsh.tmpl`  | `zstyle ':omz:…' aliases` per Oh My Zsh lib/plugin (from `[aliasExternal.zsh]`) | macOS (zsh) |
 | `dot_config/shell/fzf.sh`                | `FZF_*` env vars + `h()` history function                               | Unix + Git Bash     |
@@ -145,16 +143,18 @@ Config: `dot_config/tmux/tmux.conf.tmpl` (PSMux reads the same file through `~/.
 | `default-terminal`: `tmux-256color` | PSMux advises `xterm-256color` on Windows | Unix / Windows |
 | `terminal-features[100] "*:RGB"` at a fixed index | `set -as` appended a copy on every reload | all (no effect in PSMux, which reads only `progressbar`) |
 | `set-environment -g CLAUDE_CODE_TMUX_TRUECOLOR 1` | Claude Code clamps to 256 colours whenever `$TMUX` is set; only the process environment lifts it, not `settings.json` | all |
-| `extkeys` feature, no `allow-passthrough` | Shift+Enter inserts a newline (Claude Code docs). Passthrough is not needed: the bell is a plain BEL that tmux handles itself; passthrough only serves the ghostty or iterm2 notification channels, and this setup uses `terminal_bell` | Unix only (PSMux does not forward passthrough) |
+| `terminal-features[101] "xterm*:extkeys"` and `extended-keys on`; no `allow-passthrough` | Shift+Enter inserts a newline (Claude Code docs). Passthrough is not needed for this key encoding | Unix only; PSMux does not support `extended-keys` |
 | Copilot `theme: default` (not `github`) | `github` sets the background with OSC 11: tmux repaints every cell opaque, PSMux ignores it; `default` follows the terminal palette and opacity | all |
-| Bells only: `bell-action any`, `monitor-bell on`, `visual-bell off` | a bell in a background window flags it (red `!`, tab in reverse video, the default `window-status-bell-style`) and still reaches the outer terminal (Ghostty `bell-features`, Windows Terminal `bellStyle`) | all |
+| Bells: `bell-action any`, `monitor-bell on`, `visual-bell off` | On Unix, a bell in a background window flags it (red `!`, tab in reverse video); activity monitoring stays off | `monitor-bell` Unix only; PSMux does not support it |
 | Claude Code bells: `preferredNotifChannel: terminal_bell`, sounds plugin `notify: true`, `notifyAfterSeconds: 0` | Claude itself rings only on a permission prompt and after 60 s idle; the sounds plugin rings (through the same channel) when any main turn ends, since its default rings only for turns of 60 s or more (`pluginConfigs`, merged into `~/.claude/settings.json`; restart Claude to load it) | all |
 | sounds plugin: `soundCacheExpiring`, `soundCacheExpired`, `soundSubagent` off | too frequent to be useful; the other clips keep the plugin defaults and stay editable in `/config` | macOS (the plugin plays clips on macOS only) |
-| No activity monitoring | agents and the HUD redraw constantly, so every background window was always flagged | all |
-| `window-status-bell-style` left at the default `reverse` | the belling tab is highlighted as well as marked; the same default in tmux and PSMux | all |
+| No activity monitoring | in tmux, agents and the HUD redraw constantly, so activity monitoring would flag every background window | Unix |
+| `window-status-bell-style` left at the tmux default `reverse` | tmux highlights the belling tab as well as marking it | Unix |
 | No custom mouse bindings | `copy-selection-no-clear` keeps the pane in copy mode and the keyboard stops reaching the app; use Shift (Option in Ghostty) while dragging for a selection that stays | all |
 | Commas inside `#{?...}` escaped as `#,` (`#[fg=colour1#,bold]`) | the tmux manual requires it; an unescaped comma split the conditional and the marker vanished. PSMux uses the same escape in its own defaults | all |
 | Active pane: `pane-border-lines heavy`, `pane-border-indicators both`, mauve active border | heavy mauve border and arrows mark the active pane | all |
+
+PSMux does not support `monitor-bell` or `extended-keys`, so the template omits those options on Windows. Windows bell forwarding or window-marking behavior is not verified, and no equivalent is assumed.
 
 Status bar (`status-right.sh`, macOS): RAM is Activity Monitor's "Memory Used" (anonymous minus purgeable, wired, compressed), disk reads `/System/Volumes/Data` (`/` is the read-only system volume).
 

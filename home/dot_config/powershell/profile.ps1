@@ -39,6 +39,9 @@ function Add-ToPath([string]$dir) {
 # uv and uv tools
 Add-ToPath "$HOME\.local\bin"
 
+# npm global tools installed for this user
+Add-ToPath "$env:APPDATA\npm"
+
 # uv-managed Python: put the interpreter's own folder first. uv's small
 # python.exe launchers are blocked on managed PCs ("Access is denied": an
 # unsigned exe named python.exe), so they aren't installed on Windows.

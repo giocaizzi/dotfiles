@@ -20,12 +20,14 @@ set -g base-index 1
 setw -g pane-base-index 1
 set -g renumber-windows on
 
-# Bells only: forward them to the outer terminal and flag the belling window. Activity monitoring stays off,
-# since agents redraw constantly and every background window would always be flagged (docs/SHELL.md, tmux).
+# Bell actions are configured everywhere; only Unix tmux monitors and flags belling windows. Activity monitoring
+# stays off, since agents redraw constantly and every background window would always be flagged.
 set -g bell-action any
 set -g visual-bell off
+{{- if ne .chezmoi.os "windows" }}
 setw -g monitor-bell on
-# The default window-status-bell-style (reverse) also highlights the belling tab, in tmux and PSMux alike.
+{{- end }}
+# tmux's default window-status-bell-style (reverse) also highlights the belling tab.
 
 # Pane navigation (prefix + h/j/k/l) and splits in the current directory
 bind h select-pane -L
@@ -62,6 +64,8 @@ set -g pane-active-border-style "fg=colour5"
 set -g message-style "bg=default,fg=colour3"
 set -g mode-style "bg=colour0,fg=colour15"
 
-# Support extended keyboard key encoding (for key combinations)
+# Support extended keyboard key encoding (for key combinations); PSMux does not support this option.
+{{- if ne .chezmoi.os "windows" }}
 set -g extended-keys on
+{{- end }}
 

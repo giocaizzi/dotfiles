@@ -131,3 +131,6 @@ message = "pipx is not used here, use uv: uv tool install <pkg> | uvx <pkg> | uv
 # --- AI harnesses ---
 [alias.copilot]
 cmd = "copilot --allow-all"
+# A PowerShell function named after its own command calls itself until it overflows.
+shells = ["posix"]
+why = "PowerShell functions named copilot would call themselves recursively"

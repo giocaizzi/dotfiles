@@ -1,0 +1,21 @@
+{{- $extensions := includeTemplate "packages" (dict "manager" "az" "ctx" .) | fromJson -}}
+{{- if and (eq .chezmoi.os "windows") $extensions -}}
+$env:Path = "$HOME\.local\bin;" + [Environment]::GetEnvironmentVariable('Path', 'User') + ';' +
+    [Environment]::GetEnvironmentVariable('Path', 'Machine')
+$az = Get-Command az -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+if (-not $az) {
+    Write-Warning 'Azure CLI not found; have IT install it, then run chezmoi apply again.'
+} else {
+    try {
+{{- range $extensions }}
+        & $az.Source extension show --name '{{ .id }}' *> $null
+        if ($LASTEXITCODE -ne 0) {
+            & $az.Source extension add --name '{{ .id }}'
+            if ($LASTEXITCODE -ne 0) { Write-Warning 'Azure CLI extension install failed: {{ .id }}' }
+        }
+{{- end }}
+    } catch {
+        Write-Warning "Azure CLI could not run: $($_.Exception.Message)"
+    }
+}
+{{ end -}}

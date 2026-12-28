@@ -1,26 +1,28 @@
 {{- /* Runs on Windows only: elsewhere it renders empty and chezmoi skips it. */ -}}
 {{- if eq .chezmoi.os "windows" -}}
 {{- $pkgs := dict -}}
-{{- range list "winget" "uv" "npm" "az" "python" "ompFont" "psmodule" "script" -}}
+{{- range list "winget" "uv" "npm" "python" "ompFont" "psmodule" "script" -}}
 {{-   $_ := set $pkgs . (includeTemplate "packages" (dict "manager" . "ctx" $) | fromJson) -}}
 {{- end -}}
 #Requires -Version 5.1
 # Installs this machine's packages from the package registry (.chezmoidata/packages.toml,
 # docs/OS.md#packages): winget (user scope unless the registry says machine), each tool's
-# own installer step, uv's Python, uv tools, npm tools, Azure CLI extensions, Nerd Fonts
+# own installer step, uv's Python, uv tools, npm tools, Nerd Fonts
 # (per user, by oh-my-posh) and PowerShell modules. Release binaries are chezmoi
 # externals, not this script. Runs after files and externals are in place, and again
 # whenever the rendered lists below change. Idempotent; upgrades: chezmoi dots upgrade.
 $ErrorActionPreference = 'Stop'
 
 function Write-Step([string]$msg) { Write-Host "==> $msg" -ForegroundColor Blue }
-function Test-Command([string]$cmd) { [bool](Get-Command -Name $cmd -ErrorAction SilentlyContinue) }
+function Test-Command([string]$cmd) { [bool](Get-Command -Name $cmd -CommandType Application -ErrorAction SilentlyContinue) }
 # winget's PATH edits reach only new sessions: reload so freshly installed tools are found.
 function Update-Path {
-    $env:Path = [Environment]::GetEnvironmentVariable('Path', 'User') + ';' +
+    $env:Path = "$HOME\.local\bin;$env:APPDATA\npm;" +
+        [Environment]::GetEnvironmentVariable('Path', 'User') + ';' +
         [Environment]::GetEnvironmentVariable('Path', 'Machine')
 }
 
+Update-Path
 if (-not (Test-Command 'winget')) {
     throw "winget is required: install 'App Installer' from the Microsoft Store."
 }
@@ -37,6 +39,7 @@ foreach ($p in $winget) {
     winget install --id $p.Id --exact --silent --scope $p.Scope `
         --accept-package-agreements --accept-source-agreements --source winget | Out-Null
     if ($LASTEXITCODE -ne 0) { Write-Warning "winget install failed: $($p.Name) ($($p.Id))" }
+    Update-Path
 }
 Update-Path
 {{- range $pkgs.script }}
@@ -55,7 +58,7 @@ if (-not (Test-Command 'uv')) {
 {{- end }}
 {{- if or $pkgs.python $pkgs.uv }}
 
-$uv = (Get-Command uv -ErrorAction SilentlyContinue).Source
+$uv = (Get-Command uv -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
 if (-not $uv) { $uv = Join-Path $HOME '.local\bin\uv.exe' }
 {{- end }}
 {{- range $pkgs.python }}
@@ -76,18 +79,11 @@ Write-Step 'uv tools'
 
 Write-Step 'npm tools'
 if (Test-Command 'npm') {
-    npm install -g{{ range $pkgs.npm }} '{{ .id }}'{{ end }}
+    $npm = (Get-Command npm -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+    & $npm install -g --prefix "$env:APPDATA\npm"{{ range $pkgs.npm }} '{{ .id }}'{{ end }}
 } else {
     Write-Warning 'npm not found: open a new shell and run chezmoi apply again'
 }
-{{- end }}
-{{- if $pkgs.az }}
-
-Write-Step 'Azure CLI extensions'
-{{-   range $pkgs.az }}
-az extension show --name '{{ .id }}' *> $null
-if ($LASTEXITCODE -ne 0) { az extension add --name '{{ .id }}' }
-{{-   end }}
 {{- end }}
 {{- if $pkgs.ompFont }}
 

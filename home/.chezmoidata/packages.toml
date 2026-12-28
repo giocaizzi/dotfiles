@@ -279,8 +279,7 @@ agents = true
 roles = ["work"]
 brew = "azure-cli"
 script = ["linux"] # Microsoft's apt repository setup
-winget = "Microsoft.AzureCLI"
-scope = "machine"
+# Windows: supplied by IT, not installed by chezmoi.
 
 [package.azure-devops]
 roles = ["work"]

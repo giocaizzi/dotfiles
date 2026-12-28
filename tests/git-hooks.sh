@@ -51,12 +51,20 @@ echo "$STUB_VISIBILITY"
 EOF
 chmod +x "$STUBS"/*
 
-# A PATH without gitleaks: symlinks to just the tools the hooks need.
+# A PATH without gitleaks: wrappers keep Windows executables beside their DLLs.
 NOGL="$T/nogl"
 mkdir -p "$NOGL"
 for tool in git sh cat rm mktemp dirname sed grep; do
-	ln -s "$(command -v "$tool")" "$NOGL/$tool"
+	printf '#!/bin/sh\nexec "%s" "$@"\n' "$(command -v "$tool")" > "$NOGL/$tool"
+	chmod +x "$NOGL/$tool"
 done
+# Restrict only the hook's PATH. Git for Windows needs the real sh.exe on PATH
+# to start git-receive-pack; an extensionless shell wrapper cannot serve that role.
+NOGL_HOOKS="$T/nogl-hooks"
+mkdir -p "$NOGL_HOOKS"
+printf '#!/bin/sh\nPATH="%s" exec "%s" "%s" "$@"\n' \
+	"$NOGL" "$(command -v sh)" "$HOOKS/pre-push" > "$NOGL_HOOKS/pre-push"
+chmod +x "$NOGL_HOOKS/pre-push"
 
 PASS=0
 FAIL=0
@@ -175,10 +183,19 @@ check "commit without repo hooks passes" 0 $?
 # --- missing gitleaks blocks
 new_repo
 commit a.txt clean
-PATH="$NOGL" push origin main
+git -C "$REPO" config core.hooksPath "$NOGL_HOOKS"
+push origin main
 check "missing gitleaks blocks the push" 1 $?
 grep -q "gitleaks is not installed" "$T/push.out"
 check "missing gitleaks prints the install hint" 0 $?
+git --git-dir="$T/remote.git" show-ref --verify --quiet refs/heads/main
+check "missing gitleaks leaves the remote unchanged" 1 $?
+# Positive control: the same restricted fixture must work with the scanner present.
+cp "$STUBS/gitleaks" "$NOGL/gitleaks"
+chmod +x "$NOGL/gitleaks"
+push origin main
+check "restricted hook PATH passes with gitleaks restored" 0 $?
+check "restricted hook PATH runs the restored scanner" 1 "$(calls '^gitleaks')"
 
 # --- private pass
 PRIV="$T/private-names.toml"
