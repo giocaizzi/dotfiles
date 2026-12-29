@@ -429,6 +429,8 @@ harness:
       inputNeededNotifEnabled: true
       agentPushNotifEnabled: true
       skillListingBudgetFraction: 0.03
+      # Days Claude Code keeps local transcripts before deleting them.
+      cleanupPeriodDays: 365
       env:
         CLAUDE_CODE_SUBAGENT_MODEL: "sonnet"
       enabledPlugins:
