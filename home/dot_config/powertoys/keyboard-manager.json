@@ -1,0 +1,27 @@
+{
+  "remapKeys": {
+    "inProcess": []
+  },
+  "remapKeysToText": {
+    "inProcess": []
+  },
+  "remapShortcuts": {
+    "global": [],
+    "appSpecific": []
+  },
+  "remapShortcutsToText": {
+    "global": [
+      {
+        "originalKeys": "162;165;219",
+        "exactMatch": false,
+        "unicodeText": "`"
+      },
+      {
+        "originalKeys": "162;165;221",
+        "exactMatch": false,
+        "unicodeText": "~"
+      }
+    ],
+    "appSpecific": []
+  }
+}

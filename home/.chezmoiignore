@@ -39,6 +39,7 @@
 # regular files anywhere.
 .config/windows-terminal
 .config/powershell/profile.ps1
+.config/powertoys
 
 # Sourcetree and other GUIs rewrite ~/.gitconfig directly. We manage git via
 # the XDG location (~/.config/git/config). Both are read by git.
@@ -89,6 +90,7 @@ vimfiles
 # Outbound-only SSH config; skipping it (the only encrypted file) means light
 # machines never need the age key, which decrypts every secret in this repo.
 .ssh
+AppData/Local/Microsoft/PowerToys
 {{ end }}
 
 # --- AI agents (data.harnesses, chosen by `chezmoi init`; none on light machines) ---

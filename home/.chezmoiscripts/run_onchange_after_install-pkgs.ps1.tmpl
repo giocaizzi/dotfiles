@@ -34,7 +34,8 @@ $winget = @(
 {{- end }}
 )
 foreach ($p in $winget) {
-    if (Test-Command $p.Cmd) { continue }
+    # cmd may be a full path with %VARIABLES% for apps that are not on PATH.
+    if (Test-Command ([Environment]::ExpandEnvironmentVariables($p.Cmd))) { continue }
     Write-Host "  installing $($p.Name) ($($p.Id))"
     winget install --id $p.Id --exact --silent --scope $p.Scope `
         --accept-package-agreements --accept-source-agreements --source winget | Out-Null

@@ -94,6 +94,10 @@ source = "dot_config/ghostty/config"
 desc = "Windows Terminal settings.json"
 source = "dot_config/windows-terminal/settings.json"
 
+[edit.powertoys]
+desc = "PowerToys Keyboard Manager remaps (Windows)"
+source = "dot_config/powertoys/keyboard-manager.json"
+
 [edit.git]
 desc = "Git config (identity per role, personal remotes)"
 source = "dot_config/git/config.tmpl"

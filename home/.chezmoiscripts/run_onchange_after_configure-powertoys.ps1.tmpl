@@ -1,0 +1,20 @@
+{{- /* Windows full machines only: elsewhere it renders empty and chezmoi skips it. */ -}}
+{{- if and (eq .chezmoi.os "windows") (not (get . "light")) -}}
+# Turns on Keyboard Manager (its remaps are dot_config/powertoys/keyboard-manager.json)
+# and PowerToys at login. Only these two keys change: PowerToys rewrites the rest of
+# settings.json itself. Restart PowerToys if it was running.
+$ErrorActionPreference = 'Stop'
+$file = Join-Path $env:LOCALAPPDATA 'Microsoft\PowerToys\settings.json'
+New-Item -ItemType Directory -Force -Path (Split-Path $file) | Out-Null
+$settings = if (Test-Path -LiteralPath $file) {
+    Get-Content -LiteralPath $file -Raw -Encoding UTF8 | ConvertFrom-Json
+} else {
+    [pscustomobject]@{}
+}
+if (-not $settings.enabled) {
+    $settings | Add-Member -Force -NotePropertyName enabled -NotePropertyValue ([pscustomobject]@{})
+}
+$settings.enabled | Add-Member -Force -NotePropertyName 'Keyboard Manager' -NotePropertyValue $true
+$settings | Add-Member -Force -NotePropertyName startup -NotePropertyValue $true
+[IO.File]::WriteAllText($file, ($settings | ConvertTo-Json -Depth 20 -Compress))
+{{ end -}}

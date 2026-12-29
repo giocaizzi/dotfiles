@@ -128,6 +128,11 @@ roles = ["personal", "work", "light"]
 winget = "uutils.coreutils"
 cmd = "ls.exe" # the exe, not PowerShell's ls alias
 
+[package.powertoys]
+winget = "Microsoft.PowerToys"
+cmd = '%LOCALAPPDATA%\PowerToys\PowerToys.exe' # per-user install, not on PATH
+versionCmd = ["powershell", "-NoProfile", "-Command", "(Get-Item \"$env:LOCALAPPDATA\\PowerToys\\PowerToys.exe\").VersionInfo.ProductVersion"]
+
 [package.PSReadLine]
 roles = ["personal", "work", "light"]
 psmodule = "2.2.0"
